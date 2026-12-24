@@ -4,6 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { Check, Copy, Loader2, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { forwardRef, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
+import { Link, type LinkProps } from "react-router-dom";
 import { cn, copy } from "../../lib/utils";
 
 /* Düğme */
@@ -22,6 +23,10 @@ const btn = cva(
     },
     defaultVariants: { variant: "primary", size: "md" },
   },
+);
+/* Düğme görünümlü bağlantı */
+export const ButtonLink = ({ className, variant, size, ...p }: LinkProps & VariantProps<typeof btn>) => (
+  <Link className={cn(btn({ variant, size }), className)} {...p} />
 );
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof btn> { loading?: boolean; }
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(({ className, variant, size, loading, children, disabled, ...p }, ref) => (
@@ -70,13 +75,13 @@ export const StatusDot = ({ status, className }: { status: "ok" | "busy" | "warn
 
 /* Alan */
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(({ className, ...p }, ref) => (
-  <input ref={ref} className={cn("h-11 w-full rounded-xl border border-line bg-surface px-3.5 text-[15px] text-fg placeholder:text-subtle outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15", className)} {...p} />
+  <input ref={ref} className={cn("h-11 w-full rounded-xl border border-line bg-surface px-3.5 text-[15px] text-fg placeholder:text-subtle outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15 aria-invalid:border-danger-solid aria-invalid:focus:ring-danger-solid/15", className)} {...p} />
 ));
 export const Field = ({ label, hint, error, children, htmlFor }: { label: string; hint?: string; error?: string; children: ReactNode; htmlFor?: string }) => (
   <div className="space-y-2">
     <label htmlFor={htmlFor} className="block text-sm font-medium text-fg">{label}</label>
     {children}
-    {error ? <p className="text-[13px] text-danger">{error}</p> : hint ? <p className="text-[13px] text-subtle">{hint}</p> : null}
+    {error ? <p id={htmlFor && `${htmlFor}-note`} role="alert" className="text-[13px] leading-5 text-danger">{error}</p> : hint ? <p id={htmlFor && `${htmlFor}-note`} className="text-[13px] leading-5 text-subtle">{hint}</p> : null}
   </div>
 );
 
@@ -155,8 +160,18 @@ export function CopyRow({ value, mono = true, display, className }: { value: str
 
 /* Seçim kartı (radio) */
 export function ChoiceCard({ selected, onClick, icon, title, text, badge: b, className, disabled }: { selected: boolean; onClick: () => void; icon?: ReactNode; title: string; text?: string; badge?: ReactNode; className?: string; disabled?: boolean }) {
+  // Radyo grubu davranışı: ok tuşları gruptaki komşu karta geçer ve onu seçer.
+  const onKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    const dir = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!dir) return;
+    e.preventDefault();
+    const all = [...(e.currentTarget.closest("[role=radiogroup]")?.querySelectorAll<HTMLButtonElement>("[role=radio]:not(:disabled)") ?? [])];
+    const next = all[(all.indexOf(e.currentTarget) + dir + all.length) % all.length];
+    next?.focus();
+    next?.click();
+  };
   return (
-    <button type="button" role="radio" aria-checked={selected} onClick={onClick} disabled={disabled}
+    <button type="button" role="radio" aria-checked={selected} onClick={onClick} onKeyDown={onKeyDown} disabled={disabled}
       className={cn("group relative flex w-full items-start gap-4 rounded-2xl border bg-surface p-5 text-left transition-all duration-150 hover:border-line-strong hover:shadow-sd-sm disabled:opacity-50",
         selected ? "border-primary ring-4 ring-primary/12 shadow-sd-sm" : "border-line", className)}>
       {icon && <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-xl transition-colors [&_svg]:size-5", selected ? "bg-primary text-white" : "bg-surface-2 text-primary")}>{icon}</span>}

@@ -13,6 +13,15 @@ npm run dev
 
 `npm run build` tip denetimi yapar ve `dist/` klasörünü üretir. Yollar göreli olduğu için `dist/` herhangi bir statik barındırmaya, alt klasöre de konabilir. Derlenmiş hali `npm run preview` ile açılır; `index.html` dosyasına çift tıklamak yetmez, bir sunucu gerekir.
 
+## Yayın
+
+`main` dalına her push'ta `.github/workflows/pages.yml` siteyi derleyip GitHub Pages'e yayınlar: `https://ahmetkeser1.github.io/serverdone/`. Bir kez yapılacak ayarlar:
+
+1. Settings → General → Default branch: `main`
+2. Settings → Pages → Source: **GitHub Actions**
+
+Site herkese açıktır; arama motorları için `noindex` etiketi ve her ekranda prototip şeridi vardır.
+
 ## Rotalar
 
 HashRouter kullanılır; adresler `#/signup` biçimindedir.

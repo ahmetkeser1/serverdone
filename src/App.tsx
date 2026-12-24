@@ -2,7 +2,7 @@ import { MotionConfig } from "motion/react";
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Toaster } from "sonner";
 import { AuthLayout } from "./components/AuthLayout";
-import { PrototypePanel } from "./components/PrototypePanel";
+import { PrototypeBar, PrototypePanel } from "./components/PrototypePanel";
 import { AccountType } from "./pages/AccountType";
 import { CompanyDetails } from "./pages/CompanyDetails";
 import { ForgotPassword } from "./pages/ForgotPassword";
@@ -23,6 +23,7 @@ export function App() {
     <ThemeProvider>
       <StoreProvider>
         <MotionConfig reducedMotion="user">
+          <PrototypeBar />
           <HashRouter>
             <Routes>
               <Route path="/" element={<Landing />} />

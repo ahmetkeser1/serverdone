@@ -12,7 +12,7 @@ export function Welcome() {
   const { user, signOut } = useStore();
   if (!user) return <Navigate to="/signin" replace />;
   return (
-    <div className="bg-grid flex min-h-dvh flex-col px-4 py-6 sm:px-8">
+    <div className="bg-grid flex min-h-[calc(100dvh-32px)] flex-col px-4 py-6 sm:px-8">
       <header className="flex items-center justify-between">
         <Link to="/" aria-label="Serverdone home" className="flex"><Logo /></Link>
         <ThemeToggle />

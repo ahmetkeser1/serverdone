@@ -56,7 +56,7 @@ export function AuthLayout() {
   const panel = PANEL[pathname];
 
   return (
-    <div className="grid min-h-dvh lg:grid-cols-2">
+    <div className="grid min-h-[calc(100dvh-32px)] lg:grid-cols-2">
       <div className="flex min-w-0 flex-col px-4 py-6 sm:px-8">
         <header className="flex items-center justify-between">
           <Link to="/" aria-label="Serverdone home" className="flex"><Logo /></Link>
@@ -70,7 +70,7 @@ export function AuthLayout() {
         </main>
       </div>
       <aside className="hidden p-4 pl-0 lg:block">
-        <div className="sticky top-4 flex h-[calc(100dvh-32px)] min-h-[560px] flex-col items-center justify-center gap-12 overflow-hidden rounded-3xl bg-linear-to-br from-[#0B1A47] to-[#142E7A] p-12 text-white">
+        <div className="sticky top-4 flex h-[calc(100dvh-64px)] min-h-[560px] flex-col items-center justify-center gap-12 overflow-hidden rounded-3xl bg-linear-to-br from-[#0B1A47] to-[#142E7A] p-12 text-white">
           <motion.div key={pathname === "/signup/company" ? "invoice" : "server"} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="flex w-full justify-center">
             {pathname === "/signup/company" ? <InvoicePreview /> : <IsoServer glow className="w-full max-w-[320px]" />}
           </motion.div>

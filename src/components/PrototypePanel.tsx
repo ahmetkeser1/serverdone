@@ -9,6 +9,11 @@ const SCREENS = [
   ["/signin", "Sign in"], ["/forgot", "Forgot password"], ["/reset", "New password"], ["/welcome", "Account ready"],
 ];
 
+/* Herkese açık adreste gerçek site sanılmasın diye her ekranın üstünde durur. Yüksekliği 32 px; tam boy ekranlar bunu hesaba katar. */
+export const PrototypeBar = () => (
+  <p role="note" className="flex h-8 items-center justify-center bg-accent-soft px-4 text-[13px] font-medium text-accent-fg">Prototype, no real accounts</p>
+);
+
 /* Prototip paneli: ürünün parçası değildir. Shift+P ya da sağ alttaki turuncu nokta açar. */
 export function PrototypePanel() {
   const [open, setOpen] = useState(false);
